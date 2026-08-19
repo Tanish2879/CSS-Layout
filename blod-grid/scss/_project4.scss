@@ -1,0 +1,242 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #ffffff;
+    color: #222222;
+}
+
+.blog {
+    width: 100%;
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 1rem;
+
+    &__featured {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.3rem;
+        margin-bottom: 0.8rem;
+    }
+
+    &__content {
+        display: grid;
+        grid-template-columns: minmax(0, 2.4fr) minmax(13rem, 1fr);
+        gap: 0.7rem;
+        align-items: start;
+    }
+
+    &__recent {
+        min-width: 0;
+    }
+
+    &__popular {
+        min-width: 0;
+    }
+
+    &__heading {
+        font-size: 0.8rem;
+        font-weight: 400;
+        margin-bottom: 0.45rem;
+    }
+
+    &__recent-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.3rem;
+    }
+
+    &__popular-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.3rem;
+    }
+}
+
+.post-card {
+    position: relative;
+    overflow: hidden;
+    background-color: #eeeeee;
+
+    &__image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    &__overlay {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 1.5rem 0.5rem 0.4rem;
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.8),
+            rgba(0, 0, 0, 0)
+        );
+        color: #ffffff;
+    }
+
+    &__date {
+        font-size: 0.45rem;
+        margin-bottom: 0.15rem;
+        color: #eeeeee;
+    }
+
+    &__title {
+        font-size: 0.7rem;
+        line-height: 1.3;
+        font-weight: 400;
+    }
+
+    &--featured {
+        height: 13rem;
+
+        .post-card__title {
+            font-size: 0.7rem;
+        }
+    }
+
+    &--recent-large {
+        grid-column: 1 / -1;
+        height: 13rem;
+
+        .post-card__title {
+            font-size: 0.7rem;
+        }
+    }
+
+    &--recent-small {
+        height: 9rem;
+
+        .post-card__title {
+            font-size: 0.65rem;
+        }
+    }
+}
+
+.popular-post {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.35rem;
+    min-height: 3.5rem;
+
+    &__image {
+        width: 3.5rem;
+        height: 3.5rem;
+        object-fit: cover;
+    }
+
+    &__content {
+        min-width: 0;
+    }
+
+    &__title {
+        font-size: 0.55rem;
+        line-height: 1.3;
+        font-weight: 400;
+    }
+}
+
+@media (max-width: 60rem) {
+
+    .blog {
+        &__content {
+            grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+            gap: 1rem;
+        }
+    }
+
+    .post-card {
+        &--featured {
+            height: 11rem;
+        }
+
+        &--recent-large {
+            height: 11rem;
+        }
+
+        &--recent-small {
+            height: 8rem;
+        }
+    }
+}
+
+@media (max-width: 48rem) {
+
+    .blog {
+        padding: 1rem;
+
+        &__featured {
+            grid-template-columns: 1fr;
+        }
+
+        &__content {
+            grid-template-columns: 1fr;
+        }
+
+        &__recent,
+        &__popular {
+            width: 100%;
+        }
+    }
+
+    .post-card {
+        &--featured {
+            height: 13rem;
+        }
+
+        &--recent-large {
+            height: 13rem;
+        }
+
+        &--recent-small {
+            height: 10rem;
+        }
+    }
+}
+
+@media (max-width: 30rem) {
+
+    .blog {
+        padding: 0.75rem;
+
+        &__recent-list {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .post-card {
+
+        &--featured {
+            height: 11rem;
+        }
+
+        &--recent-large {
+            height: 11rem;
+        }
+
+        &--recent-small {
+            height: 10rem;
+        }
+    }
+
+    .popular-post {
+        grid-template-columns: 4rem minmax(0, 1fr);
+
+        &__image {
+            width: 4rem;
+            height: 4rem;
+        }
+    }
+}

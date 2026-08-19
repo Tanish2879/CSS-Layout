@@ -1,0 +1,263 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+
+.container {
+    min-height: 100vh;
+    width: 100%;
+    padding: 2rem 1rem;
+    background-color: #657df9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.cards {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.125rem;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+
+.card {
+    position: relative;
+    width: 10.75rem;
+    min-height: 15.25rem;
+    padding: 1rem 0.75rem;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+
+.container__price1 {
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto;
+    border: 0.125rem solid #f6d760;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pricing1 {
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: #f6d760;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .price {
+        color: #ffffff;
+        font-size: 1rem;
+    }
+}
+
+
+
+.container__price2 {
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto;
+    border: 0.125rem solid #a26bfa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pricing2 {
+    width: 3.5rem;
+    height: 3.5rem;
+
+    background-color: #a26bfa;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .price {
+        color: #ffffff;
+        font-size: 1rem;
+    }
+}
+
+.container__price3 {
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto;
+    border: 0.125rem solid #22d99a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pricing3 {
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: #22d99a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .price {
+        color: #ffffff;
+        font-size: 1rem;
+    }
+}
+
+
+
+.content {
+    margin-top: 0.75rem;
+
+     &__btn1,
+    &__btn2,
+    &__btn3 {
+        margin-top: 0.75rem;
+
+        display: flex;
+        justify-content: center;
+
+        button {
+            width: 7rem;
+            padding: 0.35rem 0;
+
+            background-color: #ffffff;
+
+            border: 0.0625rem solid;
+            border-radius: 1rem;
+
+            font-size: 0.65rem;
+            cursor: pointer;
+        }
+    }
+
+    &__btn1 button {
+        color: #f6d760;
+        border-color: #f6d760;
+    }
+
+    &__btn2 button {
+        color: #ffffff;
+        background-color: #a26bfa;
+        border-color: #a26bfa;
+    }
+
+    &__btn3 button {
+        color: #22d99a;
+        border-color: #22d99a;
+    }
+
+
+    &__line--basic,
+    &__line--premium,
+    &__line--ultimate {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        hr {
+            flex: 1;
+            margin: 0;
+
+            border: 0;
+            border-top: 0.0625rem solid;
+        }
+    }
+
+    &__line--basic {
+        hr {
+            border-color: #f6d760;
+        }
+    }
+
+    &__line--premium {
+        hr {
+            border-color: #a26bfa;
+        }
+    }
+
+    &__line--ultimate {
+        hr {
+            border-color: #22d99a;
+        }
+    }
+
+    &__title {
+        font-size: 0.8rem;
+        font-weight: 400;
+    }
+
+    p {
+        margin-top: 0.55rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.55rem;
+        line-height: 1.3;
+    }
+    p span {
+        flex-shrink: 0;
+        margin-left: 0.3rem;
+    }
+
+
+    p:nth-of-type(1) span::after,
+    p:nth-of-type(2) span::after {
+        content: "✓";
+
+        color: #16b978;
+        font-size: 0.7rem;
+        font-weight: bold;
+    }
+    p:nth-of-type(3) span::after,
+    p:nth-of-type(4) span::after {
+        content: "x";
+
+        color: #e74c3c;
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+}
+
+
+.ribbon {
+    position: absolute;
+    width: 6.5rem;
+    height: 1.4rem;
+    top: 0.3rem;
+    left: -2.35rem;
+    background-color: #a26bfa;
+    color: #ffffff;
+    font-size: 0.45rem;
+    text-align: center;
+    line-height: 1.4rem;
+    transform: rotate(-45deg);
+    z-index: 2;
+}
+
